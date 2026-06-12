@@ -28,7 +28,7 @@ export default function Hero() {
           </h1>
           <p className="text-[25px] pb-16 font-semibold md:pr-20">
             I specialise in leveraging{" "}
-            <span className="highlight">Next.JS</span> to optomise runtime
+            <span className="highlight">Next.JS</span> to optimise runtime
             performance and enhance user experiences.
           </p>
         </div>
@@ -39,7 +39,7 @@ export default function Hero() {
               alt="tech"
               width={500}
               height={500}
-              className="h-autp w-56"
+              className="h-auto w-56"
             />
           </li>
           <li>
