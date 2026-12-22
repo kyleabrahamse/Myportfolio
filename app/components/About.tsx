@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
@@ -22,21 +22,29 @@ export default function About() {
             </h1>
             <div className="flex gap-6 items-center">
               <button className="button lg:py-[18px] py-[10px] px-[20px] lg:px-[30px]  rounded-full lg:text-[22px] font-bold">
-              <a href="#projects" onClick={(e) => handleClick(e, "projects")}>
-                VIEW MY WORK
-              </a>
+                <a href="#projects" onClick={(e) => handleClick(e, "projects")}>
+                  VIEW MY WORK
+                </a>
               </button>
-              <div className="icons">
+              {/* <div className="icons">
                 <FontAwesomeIcon icon={faLinkedin} />
               </div>
               <div className="icons">
                 <FontAwesomeIcon icon={faSquareGithub} />
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="lg:w-1/2 text-[25px] font-semibold ">
             <p className="pb-4">
-              I&apos;m a front-end developer with full-stack proficiency, specialising in modern web development with <span className="highlight">React/Next.js</span> and extensible <span className="highlight">Wordpress</span> solutions. Skilled in <span className="highlight">Javascript</span>, <span className="highlight">Typescript</span> and <span className="highlight">PHP</span>, with applied experience building backend services and APIs using <span className="highlight">Laravel</span>.
+              I&apos;m a Full Stack developer specialising in modern web
+              development with <span className="highlight">React/Next.js</span>{" "}
+              and extensible <span className="highlight">Wordpress</span>{" "}
+              solutions. Skilled in{" "}
+              <span className="highlight">Javascript</span>,{" "}
+              <span className="highlight">Typescript</span> and{" "}
+              <span className="highlight">PHP</span>, with applied experience
+              building backend services and APIs using{" "}
+              <span className="highlight">Laravel</span>.``
             </p>
             <p>
               To see examples of my work please visit my{" "}

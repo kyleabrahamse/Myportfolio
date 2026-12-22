@@ -17,13 +17,22 @@ export default function Projects() {
 
   const projects = [
     {
-      src: "/images/leopard.png",
-      alt: "Pilanesberg Leopard Project",
-      title: "Pilanesberg Leopard Project",
+      src: "/images/verona.png",
+      alt: "Verona Architectural Tiles website",
+      title: "Verona Architectural Tiles",
       description:
-        "A webiste to help track and identify leopards fostering consevation efforts within the Pilanesberg Game Reserve in South Africa.",
-      technologies: ["REACT", "NEXT.JS", "TYPESCRIPT", "FIREBASE"],
-      link: "https://pilanesberg-leopard-project.vercel.app/",
+        "A WooCommerce store for a UK tile supplier, built on a custom WordPress theme using Roots Sage, Blade templates and Tailwind CSS.",
+      technologies: ["WORDPRESS", "SAGE", "TAILWIND", "WOOCOMMERCE"],
+      link: "https://verona-architectural.co.uk/",
+    },
+    {
+      src: "/images/leadoo.png",
+      alt: "Leadoo AI website",
+      title: "Leadoo",
+      description:
+        "The marketing site for a conversion and customer experience SaaS platform, built on WordPress with a Bedrock stack and custom Gutenberg blocks written in React.",
+      technologies: ["WORDPRESS", "BEDROCK", "REACT", "GUTENBERG"],
+      link: "https://leadoo.com/",
     },
     {
       src: "/images/marlin.png",
@@ -58,7 +67,7 @@ export default function Projects() {
           }`}
         >
           {/* Image div with button */}
-          <div className="bg-black lg:w-1/2 rounded-lg relative">
+          <div className="lg:w-1/2 rounded-lg overflow-hidden relative">
             <div>
               <Link href={project.link} target="_blank">
                 <button
@@ -76,8 +85,8 @@ export default function Projects() {
                   alt={project.alt}
                   width={2000}
                   height={2000}
-                  className={`w-full h-96 rounded-lg object-cover transition-opacity duration-400 ease-out
-                   ${hoveredIndex === index ? "opacity-50" : "opacity-100"}`}
+                  className={`w-full h-96 object-cover transition-[filter] duration-400 ease-out
+                   ${hoveredIndex === index ? "brightness-50" : "brightness-100"}`}
                   onMouseEnter={() => handleHover(index)}
                   onMouseLeave={handleMouseLeave}
                 />

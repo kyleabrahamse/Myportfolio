@@ -8,6 +8,10 @@ import Link from "next/link";
 
 export default function Contact() {
   const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     lastName: "",
@@ -26,26 +30,47 @@ export default function Contact() {
     };
     const json = JSON.stringify(object);
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: json,
-    });
+    setStatus(null);
 
-    const result = await response.json();
-    if (result.success) {
-      console.log(result);
-      setFormData({
-        name: "",
-        lastName: "",
-        email: "",
-        message: "",
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: json,
       });
+
+      const result = await response.json();
+      if (result.success) {
+        setFormData({
+          name: "",
+          lastName: "",
+          email: "",
+          message: "",
+        });
+        setStatus({
+          type: "success",
+          message: "Thanks for your message! I'll get back to you soon.",
+        });
+      } else {
+        console.error("Web3Forms error:", result);
+        setStatus({
+          type: "error",
+          message:
+            result.message || "Something went wrong. Please try again later.",
+        });
+      }
+    } catch (error) {
+      console.error("Contact form error:", error);
+      setStatus({
+        type: "error",
+        message: "Something went wrong. Please try again later.",
+      });
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   }
 
   const handleInputChange = (
@@ -122,6 +147,7 @@ export default function Contact() {
                 className="inputs text-white text-[25px] font-semibold p-3 rounded-full lg:w-1/2"
                 type="text"
                 name="name"
+                required
                 placeholder="First Name"
                 value={formData.name}
                 onChange={handleInputChange}
@@ -130,6 +156,7 @@ export default function Contact() {
                 className="inputs text-white text-[25px] font-semibold p-3 rounded-full lg:w-1/2"
                 type="text"
                 name="lastName"
+                required
                 placeholder="Last Name"
                 value={formData.lastName}
                 onChange={handleInputChange}
@@ -139,6 +166,7 @@ export default function Contact() {
               className="inputs text-white text-[25px] font-semibold p-3 rounded-full"
               type="email"
               name="email"
+              required
               placeholder="Email"
               value={formData.email}
               onChange={handleInputChange}
@@ -147,6 +175,7 @@ export default function Contact() {
               placeholder="Your Message"
               className="inputs text-white text-[25px] font-semibold p-3 rounded-full"
               name="message"
+              required
               rows={1}
               value={formData.message}
               onChange={handleInputChange}
@@ -160,6 +189,16 @@ export default function Contact() {
             >
               {isLoading ? "Submitting..." : "SUBMIT"}
             </button>
+            {status && (
+              <p
+                role="status"
+                className={`text-lg font-semibold ${
+                  status.type === "success" ? "highlight" : "text-red-400"
+                }`}
+              >
+                {status.message}
+              </p>
+            )}
           </form>
         </div>
       </div>

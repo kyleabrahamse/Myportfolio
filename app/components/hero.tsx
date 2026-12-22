@@ -22,7 +22,7 @@ export default function Hero() {
         </div>
         <div className="md:w-10/12">
           <h1 className="text-5xl lg:text-[76px] pb-6 font-semibold leading-none">
-            I&apos;m a front-end developer with expertise in{" "}
+            I&apos;m a Full Stack developer with expertise in{" "}
             <span className="highlight">React</span> and{" "}
             <span className="highlight">Wordpress.</span>
           </h1>
