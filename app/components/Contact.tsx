@@ -100,7 +100,7 @@ export default function Contact() {
 
   return (
     <div className="contact text-white" id="contact">
-      <div className="flex flex-col lg:flex-row w-10/12 lg:w-9/12 mx-auto py-20">
+      <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 w-10/12 lg:w-9/12 mx-auto py-20">
         <div className="lg:w-1/2">
           <p className="highlight font-extrabold text-[22px] pb-5">
             CONTACT ME
