@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="flex items-center gap-3 pb-6">
           <Image
             src="/images/ppimage2.jpeg"
-            alt="profile"
+            alt="Kyle Abrahamse"
             width={500}
             height={500}
             className="border-none rounded-full w-16"
@@ -24,7 +24,7 @@ export default function Hero() {
           <h1 className="text-5xl lg:text-[76px] pb-6 font-semibold leading-none">
             I&apos;m a Full Stack developer with expertise in{" "}
             <span className="highlight">React</span> and{" "}
-            <span className="highlight">Wordpress.</span>
+            <span className="highlight">WordPress.</span>
           </h1>
           <p className="text-[25px] pb-16 font-semibold md:pr-20">
             I specialise in leveraging{" "}
@@ -36,7 +36,7 @@ export default function Hero() {
           <li>
             <Image
               src="/images/Javascript.svg"
-              alt="tech"
+              alt="JavaScript"
               width={500}
               height={500}
               className="h-auto w-56"
@@ -45,7 +45,7 @@ export default function Hero() {
           <li>
             <Image
               src="/images/Typescript.svg"
-              alt="tech"
+              alt="TypeScript"
               width={500}
               height={500}
               className="h-auto w-56"
@@ -54,7 +54,7 @@ export default function Hero() {
           <li>
             <Image
               src="/images/React.svg"
-              alt="tech"
+              alt="React"
               width={500}
               height={500}
               className="h-auto w-28 md:w-36"
@@ -63,7 +63,7 @@ export default function Hero() {
           <li>
             <Image
               src="/images/Next.JS.svg"
-              alt="tech"
+              alt="Next.js"
               width={500}
               height={500}
               className="h-auto w-28 md:w-40"

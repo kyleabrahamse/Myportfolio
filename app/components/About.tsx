@@ -38,10 +38,10 @@ export default function About() {
             <p className="pb-4">
               I&apos;m a Full Stack developer specialising in modern web
               development with <span className="highlight">React/Next.js</span>{" "}
-              and extensible <span className="highlight">Wordpress</span>{" "}
+              and extensible <span className="highlight">WordPress</span>{" "}
               solutions. Skilled in{" "}
-              <span className="highlight">Javascript</span>,{" "}
-              <span className="highlight">Typescript</span> and{" "}
+              <span className="highlight">JavaScript</span>,{" "}
+              <span className="highlight">TypeScript</span> and{" "}
               <span className="highlight">PHP</span>, with applied experience
               building backend services and APIs using{" "}
               <span className="highlight">Laravel</span>.

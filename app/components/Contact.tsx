@@ -138,7 +138,7 @@ export default function Contact() {
           <div className="flex">
             <Image
               src="/images/ppimage2.jpeg"
-              alt="profile"
+              alt="Kyle Abrahamse"
               width={500}
               height={500}
               className="border-none rounded-full w-16 mr-3"
