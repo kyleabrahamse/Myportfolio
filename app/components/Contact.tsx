@@ -3,11 +3,14 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faSquareGithub } from "@fortawesome/free-brands-svg-icons";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import Link from "next/link";
 
 export default function Contact() {
   const [isLoading, setIsLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<HCaptcha>(null);
   const [status, setStatus] = useState<{
     type: "success" | "error";
     message: string;
@@ -22,11 +25,21 @@ export default function Contact() {
   // Form submit handler
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!captchaToken) {
+      setStatus({
+        type: "error",
+        message: "Please complete the captcha before submitting.",
+      });
+      return;
+    }
+
     setIsLoading(true);
 
     const object = {
       ...formData,
       access_key: "b9d189c7-d15a-4cc9-8baf-bb2ea3a62424",
+      "h-captcha-response": captchaToken,
     };
     const json = JSON.stringify(object);
 
@@ -69,6 +82,9 @@ export default function Contact() {
         message: "Something went wrong. Please try again later.",
       });
     } finally {
+      // hCaptcha tokens are single-use, so reset for the next submission
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken(null);
       setIsLoading(false);
     }
   }
@@ -179,6 +195,15 @@ export default function Contact() {
               rows={1}
               value={formData.message}
               onChange={handleInputChange}
+            />
+            <HCaptcha
+              ref={captchaRef}
+              // Web3Forms' shared sitekey for free plans
+              sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+              reCaptchaCompat={false}
+              theme="dark"
+              onVerify={(token) => setCaptchaToken(token)}
+              onExpire={() => setCaptchaToken(null)}
             />
             <button
               type="submit"
