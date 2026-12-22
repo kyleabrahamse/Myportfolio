@@ -44,7 +44,7 @@ export default function About() {
               <span className="highlight">Typescript</span> and{" "}
               <span className="highlight">PHP</span>, with applied experience
               building backend services and APIs using{" "}
-              <span className="highlight">Laravel</span>.``
+              <span className="highlight">Laravel</span>.
             </p>
             <p>
               To see examples of my work please visit my{" "}
